@@ -1,6 +1,8 @@
-# SAFU ProtectionPool: Soroban
+# ROOF ProtectionPool: Soroban
 
-[![CI](https://github.com/mrkanchwala/safu-soroban/actions/workflows/ci.yml/badge.svg)](https://github.com/mrkanchwala/safu-soroban/actions/workflows/ci.yml)
+ROOF was formerly SAFU. Folder and package names in the code still say `safu`.
+
+[![CI](https://github.com/mrkanchwala/roof-soroban/actions/workflows/ci.yml/badge.svg)](https://github.com/mrkanchwala/roof-soroban/actions/workflows/ci.yml)
 
 `ProtectionPool` is a Soroban (Stellar smart contracts, Rust → WASM) loss-
 socialization pool, built for SCF #44 and delivered in three tranches:
@@ -15,12 +17,12 @@ socialization pool, built for SCF #44 and delivered in three tranches:
   deliberately left open: an on-chain admission retry queue, permissionless
   bidirectional liquidity rebalancing, and an atomic pool+vault deploy. Code
   merged 2026-09-01; **live on Stellar mainnet since 2026-09-10.** The
-  SCF-funded audit runs in parallel rather than gating this deploy — SAFU
+  SCF-funded audit runs in parallel rather than gating this deploy — ROOF
   applied to the Audit Bank immediately after Tranche 2 was approved and is
   awaiting a matched auditor.
 
 **Scope note:** this repo is the on-chain `ProtectionPool` contract only.
-SAFU's fraud-detection scanner, the system that decides whether a given
+ROOF's fraud-detection scanner, the system that decides whether a given
 transaction qualifies as a wallet drain, is a separate, proprietary asset.
 Its code, logic, and signal weights are not included, referenced, or
 reproduced anywhere in this repository.
@@ -66,7 +68,7 @@ pool+vault deploy — on top of everything Tranches 1 and 2 shipped.
   — verified read back directly from the chain, byte-identical to the
   audited freeze tag `t3-audit-freeze-2026-09-01`.
 - **Yield vault (D2, redeployed for mainnet):** `CA2LV3YOQ5WTQJKWIK6BFWXPNMSPHRG7763T5B4JLMEJLTVNNIK6S5AP`,
-  SAFU's own DeFindex vault, `vault_fee = 0` and `upgradable = false`, both
+  ROOF's own DeFindex vault, `vault_fee = 0` and `upgradable = false`, both
   verified on-chain (`get_fees() == [0, 5000]`) before any liquidity was
   routed through it.
 - **Pool cap:** 40,000 XLM (`400_000_000_000` stroops) — deliberately small
@@ -107,7 +109,7 @@ is now the current one.
   — the Tranche 2 build. The current tree hashes differently since the
   Tranche 3 merge; see "Building" for both values and why.
 - **Yield vault (D2):** `CCSS44GDUI4TDTLX2XAGPWVVDOZPBTGSFLIBT6DXYLGU74ACF76EE5HZ`,
-  SAFU's own DeFindex vault with `VaultFee = 0`, wired via `set_vault`
+  ROOF's own DeFindex vault with `VaultFee = 0`, wired via `set_vault`
 - **Pool cap:** 600,000 XLM (`6_000_000_000_000` stroops), unchanged from
   Tranche 1 (see "Deploy-time arguments" below).
 - **XLM asset:** native testnet SAC
@@ -147,7 +149,7 @@ returns `0`, `is_paused()` returns `false`.
 
 ## Protection pool or Stellar integration? (SCF #44 reviewer response)
 
-SAFU's Tranche 1 deliverable, the ProtectionPool contract, is a
+ROOF's Tranche 1 deliverable, the ProtectionPool contract, is a
 protection pool, not a staking protocol: participants deposit XLM
 directly into the pool, a wallet-drain event triggers a tiered on-chain
 payout, and the deposited principal funds it. Stellar runs on the
@@ -155,7 +157,7 @@ Stellar Consensus Protocol, not proof-of-stake, so deposits are coverage
 contributions rather than network stakes. No external protocol is
 called from this contract.
 
-Tranche 2 adds the Stellar integration: SAFU deploys idle pool capital
+Tranche 2 adds the Stellar integration: ROOF deploys idle pool capital
 into Blend via DeFindex, and the yield generated becomes protocol
 revenue rather than depositor yield. T1 is the protection mechanism; T2
 is where the integration with an existing Stellar DeFi protocol happens.
@@ -533,21 +535,21 @@ a real incident."
 
 **Disclosure (read before anything else):**
 - This is a simulation against a real historical incident, **not** an
-  existing or pending relationship with Blend/YieldBlox. SAFU has no live
-  protocol-level pool product, and Blend/YieldBlox is not a SAFU
+  existing or pending relationship with Blend/YieldBlox. ROOF has no live
+  protocol-level pool product, and Blend/YieldBlox is not a ROOF
   depositor or partner.
 - No scanner detection logic is used, implied, or reproduced anywhere
   here. Whether a transaction is "drain-shaped" is asserted as a labeled
   fixture input in the tests below, never a computed scanner verdict.
-  SAFU's actual scanner (what decides whether a real transaction fires)
+  ROOF's actual scanner (what decides whether a real transaction fires)
   is proprietary and lives entirely off-chain, in a separate private repo.
 - Only the public entitlement formula (`entitlement = min(stake ×
-  tier_ratio, loss)`, 15x/10x/5x by tier, already SAFU's own published
+  tier_ratio, loss)`, 15x/10x/5x by tier, already ROOF's own published
   protocol mechanic) is exercised, run through the real, audited on-chain
   `submit_claim` → `approve_claim` → `claim_stream` entrypoints, not a
   re-derivation or approximation.
 - This section demonstrates the payout mechanism only. It is not this
-  repo's answer to whether SAFU is fundamentally a staking product or a
+  repo's answer to whether ROOF is fundamentally a staking product or a
   Stellar integration (a separate reviewer comment); that question is
   addressed in the section above.
 
@@ -587,7 +589,7 @@ submission criteria require "a clear plan to open-source" any smart contracts
 a project includes. Apache-2.0 is OSI-approved, so that requirement is
 satisfied outright rather than by interpretation.
 
-The SAFU EVM contracts are **not** SCF-funded, live in a separate repository,
+The ROOF EVM contracts are **not** SCF-funded, live in a separate repository,
 and remain under BUSL-1.1. BUSL is source-available rather than open source,
 and was deliberately not carried across to this repository. Visibility alone
 does not make code open source, and prior to this licence being added the
@@ -597,6 +599,6 @@ all-rights-reserved despite being public.
 ## Full technical reference
 
 The complete mechanics map, SDK reference, vulnerability checklist, and
-audit history for this contract live in the SAFU team's
+audit history for this contract live in the ROOF team's
 internal ops repo: `context/knowledge/smartcontract-soroban.md`. This
 README is the standalone summary for anyone reading this repo on its own.
