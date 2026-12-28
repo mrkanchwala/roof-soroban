@@ -1,4 +1,4 @@
-SAFU ProtectionPool — Soroban
+ROOF ProtectionPool (formerly SAFU) — Soroban
 Copyright 2026 Murtaza Kanchwala
 
 Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,5 +20,5 @@ repository (`contracts/protection-pool`), developed under Stellar
 Community Fund award #44. Copyright is held personally by Murtaza
 Kanchwala, matching the name the SCF award is registered under — it is
 deliberately NOT attributed to MKD Global LLC, which is not a party to
-the award. The SAFU EVM contracts, which are not SCF-funded, live in a
+the award. The ROOF EVM contracts, which are not SCF-funded, live in a
 separate repository under their own terms.
