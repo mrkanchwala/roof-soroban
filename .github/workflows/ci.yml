@@ -24,9 +24,9 @@ jobs:
     name: cargo test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       # Printed so a red run can be told apart from a toolchain drift at a
       # glance. rustup reads rust-toolchain.toml, so this should always say
@@ -44,12 +44,12 @@ jobs:
     name: cargo deny
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       # Uses the committed deny.toml, whose allowlists were derived from the
       # real dependency tree rather than a template. Do not widen them here to
       # make a failure disappear; fix it in deny.toml with a written rationale,
       # the way RUSTSEC-2024-0436 was handled.
-      - uses: EmbarkStudios/cargo-deny-action@v2
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2
         with:
           command: check
